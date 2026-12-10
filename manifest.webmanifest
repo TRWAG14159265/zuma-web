@@ -1,0 +1,19 @@
+{
+  "name": "炫彩祖瑪 — Zuma Temple",
+  "short_name": "炫彩祖瑪",
+  "description": "專為 iPhone 觸控打造的神殿螺旋軌道祖瑪消球遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1a16",
+  "theme_color": "#0d1a16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

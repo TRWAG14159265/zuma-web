@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="炫彩祖瑪" />
+  <meta name="theme-color" content="#0d1a16" />
+  <title>炫彩祖瑪 — Zuma Temple</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🐸</span>
+        <div>
+          <h1>炫彩祖瑪</h1>
+          <span class="sub">ZUMA TEMPLE</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="重新開始" title="重新開始">↻</button>
+      </div>
+    </header>
+
+    <!-- Stats + Zuma Progress Bar -->
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="label">SCORE</span>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">TEMPLE</span>
+        <strong id="stageVal" class="emerald">1</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">BEST</span>
+        <strong id="bestVal" class="gold">0</strong>
+      </div>
+    </section>
+
+    <section class="progress-wrap" aria-label="過關能量條">
+      <div class="progress-track">
+        <div id="zumaFill" class="progress-fill"></div>
+      </div>
+      <span id="zumaText" class="progress-text">ZUMA 0%</span>
+    </section>
+
+    <!-- Main Temple Board -->
+    <main class="stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="400" height="540"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Overlay -->
+        <div id="overlay" class="overlay visible">
+          <div class="overlay-card">
+            <div class="overlay-icons" aria-hidden="true">🐸 🔴 🔵 🟢 🟡 💀</div>
+            <h2 id="overlayTitle">炫彩祖瑪</h2>
+            <p id="overlayDesc">點擊或拖曳瞄準發射彩球，連成 3 顆同色消除！<br>缺口兩端同色會觸發「回吸連鎖」，別讓球鏈進到黃金骷髏！</p>
+
+            <ul class="mini-legend">
+              <li><span>💣 炸彈球</span><strong>消除時爆破周圍彩球</strong></li>
+              <li><span>⏪ 倒退球</span><strong>整條球鏈往回倒車</strong></li>
+              <li><span>❄️ 減速球</span><strong>暫時減慢球鏈速度</strong></li>
+            </ul>
+
+            <div id="resultBox" class="result-box hidden">
+              <div><span>最終分數</span><strong id="resScore">0</strong></div>
+              <div><span>最高連鎖</span><strong id="resChain">x1</strong></div>
+              <div><span>抵達神殿</span><strong id="resStage">1</strong></div>
+            </div>
+
+            <button id="btnPlay" class="primary-btn" type="button">進入神殿</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <button id="btnSwap" class="swap-btn" type="button">🔄 換球</button>
+      <div id="tipText" class="tip-text">點擊青蛙也可換球・拖曳瞄準放開發射</div>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
